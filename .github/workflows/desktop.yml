@@ -23,9 +23,6 @@ jobs:
           - os: macos-latest
             rid: osx-arm64
 
-          - os: ubuntu-latest
-            rid: browser-wasm
-
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -37,9 +34,6 @@ jobs:
         with:
           dotnet-version: '10.0.x'
           
-      - name: Install WASM workload
-        if: matrix.rid == 'browser-wasm'
-        run: dotnet workload install wasm-tools
       - name: Publish
         run: dotnet publish -c Release -r ${{ matrix.rid }} --self-contained true -o publish
 
