@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Game of Life</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #181818;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        canvas {
+            display: block;
+            outline: none;
+        }
+
+        .controls {
+            min-width: 200px;
+        }
+
+        .controls h2 {
+            margin-top: 0;
+        }
+
+        kbd {
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 3px 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Conway's Game of Life</h1>
+
+    <div class="container">
+        <canvas id="canvas" width="800" height="800" tabindex="0">
+        </canvas>
+
+        <aside class="controls">
+            <h2>Controls</h2>
+
+            <p><kbd>Space</kbd> Start / Pause</p>
+            <p><kbd>N</kbd> Next generation</p>
+            <p><kbd>R</kbd> Randomize</p>
+            <p><kbd>C</kbd> Clear grid</p>
+            <p><kbd>LMB</kbd> Toggle cell</p>
+        </aside>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
