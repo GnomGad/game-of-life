@@ -2,7 +2,7 @@
 
 Conway's Game of Life implemented in C# using raylib
 
-[![Build](https://img.shields.io/github/actions/workflow/status/GnomGad/game-of-life/desktop.yml?style=flat&logo=github)](https://github.com/GnomGad/game-of-life/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/GnomGad/game-of-life/build.yml?style=flat&logo=github)](https://github.com/GnomGad/game-of-life/actions)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
 ![Raylib-cs](https://img.shields.io/badge/Raylib--cs-8.1.0-blue)
 [![Release](https://img.shields.io/github/v/release/GnomGad/game-of-life)](https://github.com/GnomGad/game-of-life/releases)

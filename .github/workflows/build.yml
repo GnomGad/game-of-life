@@ -1,0 +1,100 @@
+name: Build
+
+on:
+  push:
+    branches: [master, ci/build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+
+          - os: ubuntu-latest
+            rid: linux-x64
+
+          - os: macos-latest
+            rid: osx-arm64
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check .NET version
+        run: dotnet --version
+          
+      - name: Publish
+        run: dotnet publish -c Release -r ${{ matrix.rid }} -o publish
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: game-of-life-${{ matrix.rid }}
+          path: publish/
+          if-no-files-found: error
+
+  build-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check .NET version
+        run: dotnet --version
+
+      - name: Install WASM workload
+        run: dotnet workload install wasm-tools
+
+      - name: Publish
+        run: dotnet publish -c Release -r browser-wasm
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: game-of-life-browser-wasm
+          path: bin/Release/net10.0/browser-wasm/AppBundle/
+          if-no-files-found: error
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: bin/Release/net10.0/browser-wasm/AppBundle/
+
+  deploy-web:
+    if: github.ref == 'refs/heads/master'
+    needs: build-web
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
