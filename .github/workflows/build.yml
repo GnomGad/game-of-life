@@ -33,6 +33,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+
+      - name: Check .NET version
+        run: dotnet --version
           
       - name: Publish
         run: dotnet publish -c Release -r ${{ matrix.rid }} -o publish
@@ -55,6 +58,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+
+      - name: Check .NET version
+        run: dotnet --version
 
       - name: Install WASM workload
         run: dotnet workload install wasm-tools
