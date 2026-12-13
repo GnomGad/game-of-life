@@ -9,6 +9,10 @@ Conway's Game of Life implemented in C# using raylib
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 [![License](https://img.shields.io/github/license/GnomGad/game-of-life)](LICENSE)
 
+## Play Online
+Play directly in your browser:
+[Game of Life](https://gnomgad.github.io/game-of-life/)
+
 ## Features
 
 - Classic Conway's Game of Life rules (B3/S23)
@@ -58,6 +62,5 @@ Prebuilt binaries are available on the [Releases](https://github.com/GnomGad/gam
 - [x] Interactive grid editing
 - [x] Cross-platform desktop builds
 - [x] GitHub Releases
-- [ ] WebAssembly build automation
-- [ ] GitHub Pages deployment
-- [ ] Android support
+- [x] WebAssembly build automation
+- [x] GitHub Pages deployment

@@ -3,6 +3,8 @@ name: Build
 on:
   push:
     branches: [master, ci/build]
+    paths-ignore:
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
